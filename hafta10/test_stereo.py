@@ -1,6 +1,17 @@
+import sys
 import unittest
+from pathlib import Path
 
 import numpy as np
+
+HAFTA_KLASORU = Path(__file__).resolve().parent
+for klasor in (
+    "10.1-stereo-opencv",
+    "10.2-blok-eslestirme",
+    "10.3-sad-ssd-zncc",
+    "10.4-sgbm",
+):
+    sys.path.insert(0, str(HAFTA_KLASORU / klasor))
 
 from soru3_sad_ssd_zncc import blok_eslestirme, maliyet_sad, maliyet_ssd, maliyet_zncc
 from soru4_sgbm_sifirdan import kendi_sgbm, yonlu_maliyet_topla

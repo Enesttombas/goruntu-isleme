@@ -7,15 +7,20 @@ Ders: Görüntü İşleme
           blok eşleştirme fonksiyonu ile ham (filtresiz) fark haritası oluşturur.
 
 Kullanım:
-    python stereo_eslestirme_odev.py
-    python stereo_eslestirme_odev.py --left tsukuba/scene1.row3.col1.ppm --right tsukuba/scene1.row3.col3.ppm --show
+    python hafta10/10.2-blok-eslestirme/stereo_eslestirme_odev.py
+    python hafta10/10.2-blok-eslestirme/stereo_eslestirme_odev.py --left tsukuba/scene1.row3.col1.ppm --right tsukuba/scene1.row3.col3.ppm --show
 """
 
 import argparse
+import sys
 from pathlib import Path
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
+
+HAFTA_KLASORU = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HAFTA_KLASORU / "10.1-stereo-opencv"))
+sys.path.insert(0, str(HAFTA_KLASORU / "10.3-sad-ssd-zncc"))
 
 from soru3_sad_ssd_zncc import blok_eslestirme, maliyet_sad, maliyet_ssd
 from stereo_eslestirme import compute_disparity_bm, load_stereo_pair, save_disparity, stereo_paths

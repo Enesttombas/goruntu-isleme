@@ -11,12 +11,13 @@ OpenCV'nin StereoSGBM fonksiyonunu KULLANMADAN, Semi-Global Block Matching
   3. Winner-Takes-All (WTA): Tüm yönlerden gelen toplam maliyetin en küçük olduğu d seçilir.
 
 Kullanım:
-    python soru4_sgbm_sifirdan.py
-    python soru4_sgbm_sifirdan.py --left tsukuba/scene1.row3.col1.ppm --right tsukuba/scene1.row3.col3.ppm --show
-    python soru4_sgbm_sifirdan.py --p1 15 --p2 150 --block-size 5 --show
+    python hafta10/10.4-sgbm/soru4_sgbm_sifirdan.py
+    python hafta10/10.4-sgbm/soru4_sgbm_sifirdan.py --left tsukuba/scene1.row3.col1.ppm --right tsukuba/scene1.row3.col3.ppm --show
+    python hafta10/10.4-sgbm/soru4_sgbm_sifirdan.py --p1 15 --p2 150 --block-size 5 --show
 """
 
 import argparse
+import sys
 import time
 from pathlib import Path
 
@@ -24,6 +25,9 @@ import cv2
 import matplotlib.pyplot as plt
 import numpy as np
 
+HAFTA_KLASORU = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HAFTA_KLASORU / "10.1-stereo-opencv"))
+sys.path.insert(0, str(HAFTA_KLASORU / "10.3-sad-ssd-zncc"))
 
 from soru3_sad_ssd_zncc import blok_maliyetleri, maliyet_sad
 from stereo_eslestirme import load_stereo_pair, save_disparity, stereo_paths

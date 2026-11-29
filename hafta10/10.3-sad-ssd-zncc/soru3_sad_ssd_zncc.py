@@ -12,11 +12,12 @@ ve ana eşleştirme fonksiyonuna parametre (first-class function / Callable) ola
 aktarılmıştır.
 
 Kullanım:
-    python soru3_sad_ssd_zncc.py
-    python soru3_sad_ssd_zncc.py --left tsukuba/scene1.row3.col1.ppm --right tsukuba/scene1.row3.col3.ppm --show
+    python hafta10/10.3-sad-ssd-zncc/soru3_sad_ssd_zncc.py
+    python hafta10/10.3-sad-ssd-zncc/soru3_sad_ssd_zncc.py --left tsukuba/scene1.row3.col1.ppm --right tsukuba/scene1.row3.col3.ppm --show
 """
 
 import argparse
+import sys
 import time
 from pathlib import Path
 from typing import Callable
@@ -24,6 +25,9 @@ from typing import Callable
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
+
+HAFTA_KLASORU = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HAFTA_KLASORU / "10.1-stereo-opencv"))
 
 from stereo_eslestirme import load_stereo_pair, save_disparity, stereo_paths, validate_stereo
 

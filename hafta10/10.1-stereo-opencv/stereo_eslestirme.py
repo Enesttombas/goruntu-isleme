@@ -43,8 +43,9 @@ def load_stereo_pair(left_path: Path, right_path: Path) -> Tuple[np.ndarray, np.
 
 
 def stereo_paths(left: Path | None, right: Path | None) -> tuple[Path, Path]:
-    base_dir = Path(__file__).resolve().parent
-    search_dirs = [base_dir, base_dir / "tsukuba", base_dir / "data", base_dir / "images"]
+    week_dir = Path(__file__).resolve().parents[1]
+    repo_dir = week_dir.parent
+    search_dirs = [week_dir / "girdi", repo_dir, repo_dir / "tsukuba", repo_dir / "data", repo_dir / "images"]
     left = left or find_image(["scene1.row3.col1.ppm", "im1.ppm", "im1.png", "left.png", "1.png"], search_dirs)
     right = right or find_image(["scene1.row3.col3.ppm", "im3.ppm", "im3.png", "right.png", "3.png"], search_dirs)
     if left is None or right is None:

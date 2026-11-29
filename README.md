@@ -48,6 +48,9 @@ Python + OpenCV. Her haftanın kodu, girdisi ve çıktıları kendi klasöründe
 | 9 | 8K üç kanallı BMP'de piksel değerlerini ikiye bölme, işlem süresi | [9.3-8k-piksel-bolme](hafta9/9.3-8k-piksel-bolme/) | [cikti](hafta9/9.3-8k-piksel-bolme/cikti/) |
 | 9 | HSV, HSI, YUV ve CIE Lab dönüşümlerini BMP kaydetme | [9.4-renk-uzayi-donusumu](hafta9/9.4-renk-uzayi-donusumu/) | [cikti](hafta9/9.4-renk-uzayi-donusumu/cikti/) |
 | 9 | RGB, YCbCr ve HSV'de ten rengi; ten dışını tam kırmızı gösterme | [9.5-ten-rengi](hafta9/9.5-ten-rengi/) | [cikti](hafta9/9.5-ten-rengi/cikti/) |
-| 10 | StereoBM, StereoSGBM, kendi blok eşleştirme, SAD/SSD/ZNCC ve SGBC | [Kod ve ödev açıklaması](hafta10/) | [Karşılaştırma görselleri](hafta10/cikti/) |
+| 10 | OpenCV StereoBM ve StereoSGBM, disparity ve derinlik yorumu | [10.1-stereo-opencv](hafta10/10.1-stereo-opencv/) | [stereo_comparison.png](hafta10/10.1-stereo-opencv/cikti/stereo_comparison.png) |
+| 10 | OpenCV eşleştiricisi olmadan blok eşleştirme | [10.2-blok-eslestirme](hafta10/10.2-blok-eslestirme/) | [stereo_odev_cikti.png](hafta10/10.2-blok-eslestirme/cikti/stereo_odev_cikti.png) |
+| 10 | Stereo eşleştirmede SAD, SSD ve ZNCC karşılaştırması | [10.3-sad-ssd-zncc](hafta10/10.3-sad-ssd-zncc/) | [soru3_sad_ssd_zncc_cikti.png](hafta10/10.3-sad-ssd-zncc/cikti/soru3_sad_ssd_zncc_cikti.png) |
+| 10 | Sıfırdan SGBC / SGBM ve yumuşatma cezalarının etkisi | [10.4-sgbm](hafta10/10.4-sgbm/) | [soru4_sgbm_smoothness_cikti.png](hafta10/10.4-sgbm/cikti/soru4_sgbm_smoothness_cikti.png) |
 
 Ortam: Python 3.14, OpenCV, NumPy, Matplotlib (7. hafta grafikleri). 9. hafta çıktıları Python 3.14.4, OpenCV 4.14.0 ve NumPy 2.4.6 ile üretildi.
