@@ -52,5 +52,11 @@ Python + OpenCV. Her haftanın kodu, girdisi ve çıktıları kendi klasöründe
 | 10 | OpenCV eşleştiricisi olmadan blok eşleştirme | [10.2-blok-eslestirme](hafta10/10.2-blok-eslestirme/) | [stereo_odev_cikti.png](hafta10/10.2-blok-eslestirme/cikti/stereo_odev_cikti.png) |
 | 10 | Stereo eşleştirmede SAD, SSD ve ZNCC karşılaştırması | [10.3-sad-ssd-zncc](hafta10/10.3-sad-ssd-zncc/) | [soru3_sad_ssd_zncc_cikti.png](hafta10/10.3-sad-ssd-zncc/cikti/soru3_sad_ssd_zncc_cikti.png) |
 | 10 | Sıfırdan SGBC / SGBM ve yumuşatma cezalarının etkisi | [10.4-sgbm](hafta10/10.4-sgbm/) | [soru4_sgbm_smoothness_cikti.png](hafta10/10.4-sgbm/cikti/soru4_sgbm_smoothness_cikti.png) |
+| 11 | n×n komşulukta 8 parlaklık sepeti baskın haritası (ID×32) | [11.1-parlaklik-sepeti](hafta11/11.1-parlaklik-sepeti/) | [parlaklik_sepeti_n5.png](hafta11/11.1-parlaklik-sepeti/cikti/parlaklik_sepeti_n5.png) |
+| 11 | 3×3 Yerel İkili Örüntü (LBP) kod resmi | [11.2-lbp](hafta11/11.2-lbp/) | [lbp_kod_3x3.png](hafta11/11.2-lbp/cikti/lbp_kod_3x3.png) |
+| 11 | HOG öznitelik vektörü ve yön görselleştirmesi | [11.3-hog](hafta11/11.3-hog/) | [hog_yon_haritasi.png](hafta11/11.3-hog/cikti/hog_yon_haritasi.png) |
+| 11 | SIFT anahtar noktaları ve 128-B tanımlayıcıları | [11.4-sift](hafta11/11.4-sift/) | [sift_anahtar_noktalar.png](hafta11/11.4-sift/cikti/sift_anahtar_noktalar.png) |
+| 11 | ORB anahtar noktaları ve 256-bit ikili tanımlayıcıları | [11.5-orb](hafta11/11.5-orb/) | [orb_anahtar_noktalar.png](hafta11/11.5-orb/cikti/orb_anahtar_noktalar.png) |
+| 11 | Öznitelik yöntemleri (FAST, BRIEF, ORB, HOG, SIFT, LBP, Renk Hist.) raporu | [11.6-karsilastirma-raporu](hafta11/11.6-karsilastirma-raporu/) | [hafta11_raporu.pdf](hafta11/11.6-karsilastirma-raporu/cikti/hafta11_raporu.pdf) |
 
 Ortam: Python 3.14, OpenCV, NumPy, Matplotlib (7. hafta grafikleri). 9. hafta çıktıları Python 3.14.4, OpenCV 4.14.0 ve NumPy 2.4.6 ile üretildi.

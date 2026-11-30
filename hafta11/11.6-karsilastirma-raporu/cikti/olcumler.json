@@ -1,0 +1,94 @@
+{
+  "ortam": {
+    "python": "3.13.17",
+    "opencv": "5.1.0",
+    "numpy": "2.5.5",
+    "girdi_gri": "hafta4/girdi/kamera.png (512x512, uint8)",
+    "girdi_renkli": "hafta9/girdi/renkli.bmp (512×512×3)",
+    "protokol": "cv2.setNumThreads(1), 3 isinma + 20 tekrar medyani"
+  },
+  "sepet": {
+    "sure_ms": 33.29,
+    "mae": 18.67,
+    "benzersiz": [
+      0,
+      32,
+      64,
+      96,
+      128,
+      160,
+      192,
+      224
+    ],
+    "yuzdeler": [
+      23.57,
+      6.71,
+      1.81,
+      2.27,
+      27.34,
+      8.26,
+      28.33,
+      1.7
+    ],
+    "boyut_bayt": 262144
+  },
+  "lbp": {
+    "sure_ms": 1.48,
+    "benzersiz_kod": 256,
+    "uniform_yuzde": 73.58,
+    "en_sik_kodlar": [
+      255,
+      0,
+      253
+    ],
+    "boyut_bayt": 262144
+  },
+  "hog": {
+    "sure_ms": 19.03,
+    "vektor_boyut": 142884,
+    "hucre_izgara": [
+      64,
+      64
+    ],
+    "blok_izgara": [
+      63,
+      63
+    ],
+    "ort": 0.1393,
+    "std": 0.0915,
+    "l2_norm": 63.0,
+    "boyut_bayt": 571536
+  },
+  "sift": {
+    "sure_ms": 36.25,
+    "nokta_sayisi": 791,
+    "sekil": [
+      791,
+      128
+    ],
+    "olcek_min": 1.8,
+    "olcek_medyan": 2.65,
+    "olcek_maks": 161.23,
+    "boyut_bayt": 404992
+  },
+  "orb": {
+    "sure_ms": 3.37,
+    "nokta_sayisi": 500,
+    "sekil": [
+      500,
+      32
+    ],
+    "bir_bit_yuzde": 53.13,
+    "boyut_bayt": 16000
+  },
+  "fast": {
+    "sure_ms": 0.64,
+    "nokta_sayisi": 6155
+  },
+  "color_hist": {
+    "sure_ms": 0.25,
+    "sepet_sayisi": 512,
+    "boyut_bayt": 2048,
+    "dolu_sepet": 179
+  }
+}
