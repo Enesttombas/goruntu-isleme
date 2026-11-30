@@ -10,13 +10,13 @@
 
 | Yöntem / Soru | Rol | Çıktı / Şekil | Ölçülen Süre (ms) | Bellek Ayak İzi | Öne Çıkan Sayısal Bulgu |
 |---|---|---|---:|---:|---|
-| [11.1 — 5×5 Parlaklık Sepeti](../11.1-parlaklik-sepeti/) | Bölgesel nicemleme / mod filtresi | `512×512 uint8` (`0..224`) | 34.93 | 256.0 KiB | `MAE = 18.67`, küçük ID eşitlik kuralı, referans test geçti |
-| [11.2 — 3×3 LBP](../11.2-lbp/) | Mikro doku kodlayıcı | `512×512 uint8` (`0..255`) | 1.54 | 256.0 KiB | `256/256` kod, uniform (`U≤2`) oranı `%73.58` |
-| [11.3 — HOG](../11.3-hog/) | Yoğun gradyan yön vektörü | `142,884` `float32` | 20.71 | 558.1 KiB | `64×64` hücre, `63×63` blok (`L2-Hys`), `L2 norm = 63.00` |
-| [11.4 — SIFT](../11.4-sift/) | Ölçek/dönme değişmez nokta + tanımlayıcı | `(791, 128)` `float32` | 38.86 | 395.5 KiB | Ölçek `[1.80, 161.23] px` (`512` B/nokta) |
-| [11.5 — ORB](../11.5-orb/) | Hızlı yönelimli nokta + ikili tanımlayıcı | `(500, 32)` `uint8` | 3.53 | 15.62 KiB | `256` bit/nokta (`32` B), `1`-bit yoğunluğu `%53.13` |
-| FAST (OpenCV ek ölçüm) | Köşe tespitçi | `6155` anahtar nokta | 0.61 | — | Tanımlayıcı üretmez; tüm yöntemler içinde en hızlı tespit |
-| Renk Histogramı (ek ölçüm) | Küresel renk dağılımı | `8×8×8 = 512` `float32` | 0.32 | 2.00 KiB | `512` sepetin `179` tanesi dolu; konumsal bilgi yok |
+| [11.1 — 5×5 Parlaklık Sepeti](../11.1-parlaklik-sepeti/) | Bölgesel nicemleme / mod filtresi | `512×512 uint8` (`0..224`) | 34.09 | 256.0 KiB | `MAE = 18.67`, küçük ID eşitlik kuralı, referans test geçti |
+| [11.2 — 3×3 LBP](../11.2-lbp/) | Mikro doku kodlayıcı | `512×512 uint8` (`0..255`) | 1.75 | 256.0 KiB | `256/256` kod, uniform (`U≤2`) oranı `%73.58` |
+| [11.3 — HOG](../11.3-hog/) | Yoğun gradyan yön vektörü | `142,884` `float32` | 20.47 | 558.1 KiB | `64×64` hücre, `63×63` blok (`L2-Hys`), `L2 norm = 63.00` |
+| [11.4 — SIFT](../11.4-sift/) | Ölçek/dönme değişmez nokta + tanımlayıcı | `(791, 128)` `float32` | 39.19 | 395.5 KiB | Ölçek `[1.80, 161.23] px` (`512` B/nokta) |
+| [11.5 — ORB](../11.5-orb/) | Hızlı yönelimli nokta + ikili tanımlayıcı | `(500, 32)` `uint8` | 3.37 | 15.62 KiB | `256` bit/nokta (`32` B), `1`-bit yoğunluğu `%53.13` |
+| FAST (OpenCV ek ölçüm) | Köşe tespitçi | `6155` anahtar nokta | 0.67 | — | Tanımlayıcı üretmez; tüm yöntemler içinde en hızlı tespit |
+| Renk Histogramı (ek ölçüm) | Küresel renk dağılımı | `8×8×8 = 512` `float32` | 0.22 | 2.00 KiB | `512` sepetin `179` tanesi dolu; konumsal bilgi yok |
 
 ![Deneysel ölçüm grafiği](cikti/yontem_olcumleri.png)
 
@@ -41,7 +41,7 @@
 ### 3.1 FAST (*Features from Accelerated Segment Test*) [1]
 - **Temel Fikir:** Aday piksel çevresindeki 16 piksellik Bresenham çemberinde ardışık $N$ pikselin merkezden `+t` kadar daha parlak veya `-t` kadar daha koyu olup olmadığını makine öğrenmesi (karar ağacı) ile en az piksel okuyarak test eder; ardından köşe tepkisiyle yerel maksimum olmayanları bastırır.
 - **Avantajları:**
-  - Çok düşük hesaplama maliyeti (`kamera.png`'de `0.61 ms`); yüksek kare hızlı video, SLAM ve gömülü sistemlerde gerçek zamanlı çalışır.
+  - Çok düşük hesaplama maliyeti (`kamera.png`'de `0.67 ms`); yüksek kare hızlı video, SLAM ve gömülü sistemlerde gerçek zamanlı çalışır.
   - FAST-ER karar ağacı iyileştirmesi, farklı 3B bakış açılarında tekrarlanabilirliği artırırken hızı korur.
 - **Dezavantajları:**
   - Tanımlayıcı üretmez; tek başına görüntü eşleştirme yapamaz (BRIEF, FREAK veya rBRIEF gibi bir tanımlayıcıya ihtiyaç duyar).
@@ -59,7 +59,7 @@
 ### 3.3 ORB (*Oriented FAST and Rotated BRIEF*) [3]
 - **Temel Fikir:** Çok ölçekli görüntü piramidinde FAST köşelerini bulur, Harris skoruna göre sıralar ve yoğunluk ağırlık merkezinden yönelim çıkarır. Bu yönelime göre döndürdüğü BRIEF testlerinde düşük korelasyonlu piksel çiftleri kullanır (`rBRIEF`).
 - **Avantajları:**
-  - Gerçek zamanlı iş akışlarında kullanılabilir. Bu çalışmada `kamera.png` için `500` nokta ve tanımlayıcısı `3.53 ms` medyan sürede çıkarıldı.
+  - Gerçek zamanlı iş akışlarında kullanılabilir. Bu çalışmada `kamera.png` için `500` nokta ve tanımlayıcısı `3.37 ms` medyan sürede çıkarıldı.
   - `256` bitlik tanımlayıcılar nokta başına `32` bayt kullanır. Bu örnekteki SIFT tanımlayıcılarının bellek maliyetinin `1/16`'sıdır. Eşleştirmede Hamming uzaklığı farklı bitleri sayar.
 - **Dezavantajları:**
   - Ölçek değişmezliği DoG gibi sürekli değil, ayrık piramit katmanlarıyla (`8` oktav) sınırlıdır; büyük ölçek farklarında SIFT kadar kararlı değildir.
@@ -80,13 +80,13 @@
   - Sürekli ölçek ve yönelim kestirimi sayesinde büyük ölçek farklarına (`kamera.png`'de `1,80–161,23 px`), düzlem içi dönmeye, orta düzey 3B bakış açısı değişimlerine ve kısmi örtülmeye karşı çok yüksek ayırt edicilik sağlar.
   - Birim normalizasyon ve `0,2` doygunluk kırpması doğrusal olmayan aydınlatma değişimlerine karşı dayanıklılık kazandırır.
 - **Dezavantajları:**
-  - DoG piramidi ve `128`-B kayan nokta tanımlayıcı hesabı hem daha yavaştır (`38.86 ms`) hem de nokta başına `512` bayt (`791` nokta için `395.5 KiB`) bellek gerektirir; $L_2$ eşleştirme maliyeti ikili yöntemlerden yüksektir.
+  - DoG piramidi ve `128`-B kayan nokta tanımlayıcı hesabı hem daha yavaştır (`39.19 ms`) hem de nokta başına `512` bayt (`791` nokta için `395.5 KiB`) bellek gerektirir; $L_2$ eşleştirme maliyeti ikili yöntemlerden yüksektir.
   - Düz veya düşük dokulu yüzeylerde az anahtar nokta üretir. Tekrarlayan ince dokulardaki benzer tanımlayıcılar belirsiz eşleşmelere yol açabilir.
 
 ### 3.6 LBP (*Local Binary Patterns*) [6]
 - **Temel Fikir:** Merkez pikseli çevresindeki $R$ yarıçaplı $P$ komşuyla karşılaştırarak yerel ikili desen kodu üretir; Ojala vd. (2002) dairesel bit geçişi `U ≤ 2` olan *uniform* örüntülerle ($LBP_{P,R}^{riu2}$) dönme değişmezliğini ve kompakt histogram temsilini formalleştirmiştir.
 - **Avantajları:**
-  - Çok hızlıdır (`512×512` NumPy uygulaması yalnızca `1.54 ms`).
+  - Çok hızlıdır (`512×512` NumPy uygulaması yalnızca `1.75 ms`).
   - Kesin artan parlaklık dönüşümleri piksel sıralamasını koruduğundan LBP kodu değişmez. `kamera.png` üzerindeki kodların `%73.58`'i uniform örüntüdür.
 - **Dezavantajları:**
   - Ham `3×3` LBP, gökyüzü gibi düzgün bölgelerdeki `±1` nicemleme/sensör gürültüsüne duyarlıdır ve dönme değişmezliği için `riu2` gruplaması şarttır.
@@ -95,7 +95,7 @@
 ### 3.7 Renk Histogramı (*Color Indexing*) [7]
 - **Temel Fikir:** Görüntüdeki piksellerin renk kanallarındaki dağılımını sepetlere sayarak küresel bir yoğunluk histogramı çıkarır; iki görüntüyü *Histogram Intersection* ile kıyaslar ve *Histogram Backprojection* ile hedef nesnenin konumunu yerelleştirir.
 - **Avantajları:**
-  - Hesaplaması ve eşleştirmesi son derece hızlıdır (`512×512×3` için `0.32 ms`, `512` sepet = `2.00 KiB`); 2B döndürme, öteleme ve şekil bozulmasına tam değişmez, kısmi örtülmeye ise dirençlidir.
+  - Hesaplaması ve eşleştirmesi son derece hızlıdır (`512×512×3` için `0.22 ms`, `512` sepet = `2.00 KiB`); 2B döndürme, öteleme ve şekil bozulmasına tam değişmez, kısmi örtülmeye ise dirençlidir.
 - **Dezavantajları:**
   - **Konumsal düzeni tamamen yok sayar:** aynı renk oranlarına sahip iki tamamen farklı sahne aynı histogramı üretir.
   - `kamera.png` gibi tek kanallı gri görüntülerde renk ayrımı yapılamaz; ayrıca ışık kaynağı rengi (beyaz dengesi) veya gölge değişimlerinde normalizasyon/renk uzayı dönüşümü (HSV, kromatiklik) yapılmazsa başarım düşer.
