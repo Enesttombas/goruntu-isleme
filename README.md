@@ -58,5 +58,10 @@ Python + OpenCV. Her haftanın kodu, girdisi ve çıktıları kendi klasöründe
 | 11 | SIFT anahtar noktaları ve 128-B tanımlayıcıları | [11.4-sift](hafta11/11.4-sift/) | [sift_anahtar_noktalar.png](hafta11/11.4-sift/cikti/sift_anahtar_noktalar.png) |
 | 11 | ORB anahtar noktaları ve 256-bit ikili tanımlayıcıları | [11.5-orb](hafta11/11.5-orb/) | [orb_anahtar_noktalar.png](hafta11/11.5-orb/cikti/orb_anahtar_noktalar.png) |
 | 11 | Öznitelik yöntemleri (FAST, BRIEF, ORB, HOG, SIFT, LBP, Renk Hist.) raporu | [11.6-karsilastirma-raporu](hafta11/11.6-karsilastirma-raporu/) | [hafta11_raporu.pdf](hafta11/11.6-karsilastirma-raporu/cikti/hafta11_raporu.pdf) |
+| 12 | Fikstürde altı yöntemle şablon eşleştirme | [12.1-tek-parca-bulma](hafta12/12.1-tek-parca-bulma/) | [skor haritaları](hafta12/12.1-tek-parca-bulma/cikti/skor_haritalari.png) |
+| 12 | İki fikstürde cep doluluğu ve yön kontrolü | [12.2-fikstur-doluluk](hafta12/12.2-fikstur-doluluk/) | [sonuçlar](hafta12/12.2-fikstur-doluluk/cikti/sonuclar.md) |
+| 12 | NumPy ile SSD ve NCC, OpenCV ile karşılaştırma | [12.3-numpy-ssd-ncc](hafta12/12.3-numpy-ssd-ncc/) | [ölçümler](hafta12/12.3-numpy-ssd-ncc/cikti/sonuclar.md) |
+| 12 | Konveyörde çizgiyi geçen parçaların sayımı | [12.4-konveyor-sayimi](hafta12/12.4-konveyor-sayimi/) | [sayım videoları](hafta12/12.4-konveyor-sayimi/cikti/) |
+| 12 | Zor videoda eşik ve şablon etkisi | [12.5-esik-sablon-analizi](hafta12/12.5-esik-sablon-analizi/) | [eşik tablosu](hafta12/12.5-esik-sablon-analizi/cikti/sonuclar.md) |
 
 Ortam: Python 3.14, OpenCV, NumPy, Matplotlib (7. hafta grafikleri). 9. hafta çıktıları Python 3.14.4, OpenCV 4.14.0 ve NumPy 2.4.6 ile üretildi.
