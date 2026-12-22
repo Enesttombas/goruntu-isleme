@@ -63,5 +63,6 @@ Python + OpenCV. Her haftanın kodu, girdisi ve çıktıları kendi klasöründe
 | 12 | NumPy ile SSD ve NCC, OpenCV ile karşılaştırma | [12.3-numpy-ssd-ncc](hafta12/12.3-numpy-ssd-ncc/) | [ölçümler](hafta12/12.3-numpy-ssd-ncc/cikti/sonuclar.md) |
 | 12 | Konveyörde çizgiyi geçen parçaların sayımı | [12.4-konveyor-sayimi](hafta12/12.4-konveyor-sayimi/) | [sayım videoları](hafta12/12.4-konveyor-sayimi/cikti/) |
 | 12 | Zor videoda eşik ve şablon etkisi | [12.5-esik-sablon-analizi](hafta12/12.5-esik-sablon-analizi/) | [eşik tablosu](hafta12/12.5-esik-sablon-analizi/cikti/sonuclar.md) |
+| 13 | Caltech-101 üzerinde k-NN, SVM ve rastgele orman | [Sınıflandırma](hafta13/) | [Doğruluk, karışıklık matrisleri ve hatalar](hafta13/cikti/sonuclar.md) |
 
 Ortam: Python 3.14, OpenCV, NumPy, Matplotlib (7. hafta grafikleri). 9. hafta çıktıları Python 3.14.4, OpenCV 4.14.0 ve NumPy 2.4.6 ile üretildi.
