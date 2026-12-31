@@ -1,0 +1,4 @@
+Yöntem,Hata bölgesi,Süre (ms),Piksel,MAE (px),Hata > 1 px (%)
+Yoğun,Tüm geçerli pikseller,32.37,87696,1.729,23.79
+Yoğun,Ortak kenarlar,32.37,9974,1.786,23.21
+Seyrek,Ortak kenarlar,26.85,9974,1.786,23.21
