@@ -1,4 +1,6 @@
-# Hafta 13 · Caltech-101 ile nesne sınıflandırma
+# Hafta 14 · Caltech-101 ile nesne sınıflandırma
+
+Sanal Kampüs’te bu ödev 14. haftada yer alıyor. Önceki bağlantıların çalışması için klasör adı `hafta13` olarak korundu.
 
 [Deney kodu](siniflandirma.py) · [Eğitim ve test listesi](cikti/bolunme.csv) · [Sonuçlar ve hata görselleri](cikti/sonuclar.md)
 
@@ -12,7 +14,7 @@ Görüntünün tamamını 128×128 boyutuna getirdim. 5. haftanın kanal histogr
 
 ## 3. En yakın komşu
 
-12. haftadaki SSD hesabını satırlar üzerinde uyguladım. En küçük kare farkları toplamına sahip k komşu oy verdi. Eşitlikte küçük sınıf numarasını seçtim. k = 1, 3 ve 5 için kendi yöntemim ve OpenCV aynı doğrulukları verdi.
+Her satır için [13. haftada kullanılan Öklid uzaklığının](../oznitelik-vektoru/) karesini (SSD) hesapladım. Karekök sıralamayı değiştirmediği için komşuları doğrudan SSD ile sıraladım. En küçük kare farkları toplamına sahip k komşu oy verdi. Eşitlikte küçük sınıf numarasını seçtim. k = 1, 3 ve 5 için kendi yöntemim ve OpenCV aynı doğrulukları verdi.
 
 ## 4. Eğitim ve test
 
